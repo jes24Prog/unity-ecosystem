@@ -1,0 +1,38 @@
+default:
+  image: unitygroup/unity:2022.3.15f1-base-1 # Define standard Unity LTS base image
+
+variables:
+  UNITY_DIR: $CI_PROJECT_DIR
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - Library/
+
+stages:
+  - test
+  - build
+
+run_tests:
+  stage: test
+  script:
+    - unity-editor -batchmode -nographics -projectPath . -runTests -testPlatform editmode -testResults editmode-results.xml -logfile /dev/stdout
+    - unity-editor -batchmode -nographics -projectPath . -runTests -testPlatform playmode -testResults playmode-results.xml -logfile /dev/stdout
+  artifacts:
+    when: always
+    paths:
+      - editmode-results.xml
+      - playmode-results.xml
+    reports:
+      junit:
+        - editmode-results.xml
+        - playmode-results.xml
+
+build_pc:
+  stage: build
+  script:
+    - mkdir -p Build/PC
+    - unity-editor -batchmode -nographics -quit -projectPath . -buildWindows64Player "Build/PC/EcosystemGame.exe" -logfile /dev/stdout
+  artifacts:
+    paths:
+      - Build/PC/

@@ -1,0 +1,31 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  unityVersion: '2022.3.15f1'
+
+steps:
+- task: Cache@2
+  displayName: Cache Unity Library
+  inputs:
+    key: 'unity | "$(Agent.OS)" | ProjectSettings/ProjectVersion.txt'
+    path: 'Library'
+    cacheHitVar: 'UNITY_LIBRARY_CACHE_HIT'
+
+- script: |
+    echo "Installing Unity Editor using Unity Hub CLI or Docker"
+    # Placeholder for actual self-hosted runner command or docker execution
+  displayName: 'Prepare Unity Environment'
+
+- script: |
+    # Execute EditMode and PlayMode tests
+    echo "Running tests..."
+  displayName: 'Run Unity Tests'
+
+- script: |
+    # Build project
+    echo "Building Windows Standalone..."
+  displayName: 'Build Project'

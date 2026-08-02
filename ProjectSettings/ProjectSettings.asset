@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  serializedVersion: 22
+  companyName: JesusR
+  productName: UnityEcosystem
+  defaultInterfaceOrientation: 1
+  allowedInterfaceOrientations:
+    portrait: 1
+    portraitUpsideDown: 1
+    landscapeRight: 1
+    landscapeLeft: 1
+  useOnDemandResources: 0
+  accelerometerFrequency: 60
+  actionOnDotNetUnhandledException: 1
+  enableInternalProfiler: 0
+  logObjCUncaughtExceptions: 1
+  enableCrashReportAPI: 0
+  cameraUsageDescription: 
+  locationUsageDescription: 
+  microphoneUsageDescription: 
+  switchPresenterEveryFrame: 0
+  frameRate: 60
+  defaultIsFullScreen: 1
+  defaultIsNativeResolution: 1
+  defaultScreenWidth: 1920
+  defaultScreenHeight: 1080
+  runInBackground: 1
+  captureSingleScreen: 0
+  muteOtherAudioSources: 0
+  Prepare WebGL: 0
+  activeInputHandler: 2 # Both (Input System Package and Legacy Input)
+  graphicsJobMode: 0
+  playModeState: 0
+  vulkanNumSwapchainBuffers: 3
+  vulkanEnableLateLatching: 0
+  vulkanEnableFBDiscards: 1
+  vulkanEnableRoT: 0
+  vulkanEnableGfxSync: 0
+  vulkanEnableDrawBBoxes: 0
+  vulkanGPURecording: 0
+  vulkanEnableValidationLayers: 0
+  macOSMinOSVersion: 10.13.0
+  iOSMinOSVersion: 12.0
+  iosTargetDevice: 0
+  iphoneSdkVersion: 98
+  targetOSVersionString: 12.0
+  apiCompatibilityLevel: 3 # .NET Standard 2.1
+  assemblyVersionValidation: 1
+  scriptingBackend: 0 # Mono
+  m_ActiveInputHandler: 2
+  m_ApiCompatibilityLevelPerPlatform:
+    - platform: Standalone
+      apiCompatibilityLevel: 3
+    - platform: WebGL
+      apiCompatibilityLevel: 3
+    - platform: Android
+      apiCompatibilityLevel: 3
